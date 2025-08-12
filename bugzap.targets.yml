@@ -1,0 +1,66 @@
+profiles:
+  curve-eth-stable:
+    chain: ethereum
+    description: >
+      Curve on Ethereum — focuses on 3pool stableswap mechanics plus rewards/governance flows.
+      Includes Gauge Controller (weights), Minter (emissions), and the 3pool itself.
+
+    # Optional: override per-profile RPC; if omitted, BugZap will use --rpc-url / $RPC_URL
+    rpc: ${RPC_URL}
+
+    contracts:
+      gauge_controller:
+        address: "0x2F50D538606Fa9EDD2B11E2446BEb18C9D5846bB"
+        description: >
+          Manages CRV emissions weights via veCRV voting. Used to validate reward-voting
+          and weight distribution invariants (gauge_rewards adapter).
+
+      minter:
+        address: "0xd061D61a4d941c39e5453435b6345Dc261C2fcE0"
+        description: >
+          Mints/distributes CRV to gauges according to Gauge Controller weights. Used to
+          validate emission accounting and epoch-rate bounds (queue_rewards adapter).
+
+      pool:
+        # You can override via env: CURVE_POOL_ADDRESS=0x... (defaults to 3pool)
+        address: "${CURVE_POOL_ADDRESS:-0xbEbc44782C7dB0a1A60Cb6fe97d0b483032FF1C7}"
+        description: >
+          Curve “3pool” (DAI/USDC/USDT) stableswap pool. Used to validate virtual_price
+          monotonicity and LP accounting consistency (amm_stableswap adapter).
+
+    adapters:
+      # Stableswap AMM invariants (uses Interfaces/InvariantSuite helpers)
+      amm_stableswap:
+        target: pool
+        invariants:
+          # Provided in InvariantSuite: checks virtual price does not decrease beyond tol
+          - name: curve_virtual_price_monotonic
+            tol_bps: 50            # allow small drift; adjust as needed
+            track: virtual_price
+
+          # If your build includes the LP accounting helper, this will run; otherwise it’s skipped gracefully.
+          - name: lp_supply_consistent_with_balances
+            tol_bps: 100           # conservative tolerance for stablecoins (fees/rounding)
+
+      # Gauge voting / rewards weight sanity
+      gauge_rewards:
+        target: gauge_controller
+        invariants:
+          - name: vote_weight_conservation     # total weight bounded and stable across epochs
+          - name: gauge_weight_bounds          # per-gauge weights within global constraints
+
+      # Minter emission flow checks
+      queue_rewards:
+        target: minter
+        invariants:
+          - name: emission_matches_controller  # minted per-epoch aligns with controller weights
+          - name: epoch_rate_bounds            # emission rate within expected caps
+
+    fuzz:
+      runs: 1024
+      time_warp_max: 1209600   # 14 days; stableswap + emissions benefit from time travel
+
+    labels: [curve, stableswap, rewards]
+    notes: >
+      You can point `CURVE_POOL_ADDRESS` at any Curve pool on mainnet to reuse this profile.
+      Unknown/experimental invariants are skipped with a warning (no hard failure).

@@ -1,0 +1,63 @@
+# Dependencies
+node_modules/
+lib/
+
+# Build artifacts
+out/
+cache/
+artifacts/
+
+# Local env
+.env
+.env.local
+.env.*.local
+
+# BugZap runtime
+.bugzap/
+.vulnforge/
+abis/*.json
+reports/*.md
+reports/*.html
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+# Node
+node_modules/
+npm-debug.log*
+yarn-error.log
+
+# Build artifacts
+dist/
+out/
+artifacts/
+cache/
+broadcast/
+coverage/
+
+# BugZap
+.bugzap/
+bugzap-repo-report.md
+security-report.md
+
+# Foundry
+lib/
+foundry-cache/
+forge-artifacts/
+
+# IDEs
+.idea/
+.vscode/
+.DS_Store
+# Test coverage
+coverage/
+coverage.json

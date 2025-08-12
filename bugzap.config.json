@@ -1,0 +1,63 @@
+{
+  "version": "3.0.0",
+  "defaults": {
+    "chain": "ethereum",
+    "fuzzRuns": 256,
+    "timeWarpMax": 604800,
+    "gasProfile": false,
+    "outDir": ".",
+    "report": {
+      "format": "markdown",
+      "includeRepro": true,
+      "includePnL": true
+    },
+    "slither": false
+  },
+  "chains": {
+    "ethereum": {
+      "rpc": "${ETH_RPC_URL}",
+      "explorer": "https://etherscan.io",
+      "apiKey": "${ETHERSCAN_API_KEY}"
+    },
+    "bsc": {
+      "rpc": "${BSC_RPC_URL}",
+      "explorer": "https://bscscan.com",
+      "apiKey": "${BSCSCAN_API_KEY}"
+    },
+    "polygon": {
+      "rpc": "${POLYGON_RPC_URL}",
+      "explorer": "https://polygonscan.com",
+      "apiKey": "${POLYGONSCAN_API_KEY}"
+    },
+    "arbitrum": {
+      "rpc": "${ARBITRUM_RPC_URL}",
+      "explorer": "https://arbiscan.io",
+      "apiKey": "${ARBISCAN_API_KEY}"
+    },
+    "optimism": {
+      "rpc": "${OPTIMISM_RPC_URL}",
+      "explorer": "https://optimistic.etherscan.io",
+      "apiKey": "${OPTIMISMSCAN_API_KEY}"
+    },
+    "base": {
+      "rpc": "${BASE_RPC_URL}",
+      "explorer": "https://basescan.org",
+      "apiKey": "${BASESCAN_API_KEY}"
+    }
+  },
+  "repo": {
+    "cloneDepth": 1,
+    "runTests": false,
+    "slither": false
+  },
+  "knowledge": {
+    "riskMapPath": ".bugzap/knowledge/risk-map.json",
+    "seedCorpusPath": ".bugzap/knowledge/seed-corpus.json",
+    "playbooksPath": ".bugzap/knowledge/playbooks.json"
+  },
+  "pnl": {
+    "trackHolders": [],
+    "trackTokens": ["ETH", "USDC", "USDT", "DAI", "WETH", "WBTC"],
+    "taxRate": 0
+  }
+}

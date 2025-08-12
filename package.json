@@ -1,0 +1,27 @@
+{
+  "name": "bugzap",
+  "version": "3.2.0",
+  "description": "Protocol-aware, profit-driven smart contract audit generator.",
+  "license": "MIT",
+  "bin": {
+    "bugzap": "./BugZap/index.js"
+  },
+  "main": "./BugZap/index.js",
+  "files": [
+    "BugZap",
+    "templates",
+    "README.md",
+    "LICENSE",
+    "foundry.toml",
+    "remappings.txt"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "axios": "^1.11.0",
+    "keccak": "3.0.4",
+    "yaml": "2.5.0"
+  }
+}
